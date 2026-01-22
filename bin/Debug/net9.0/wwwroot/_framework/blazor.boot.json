@@ -1,8 +1,9 @@
 {
   "mainAssemblyName": "BlazorContactDirectory",
   "resources": {
-    "hash": "sha256-LLNn6B/K+aky+JBDQjZm01iI+A99E7DMvwIQfA5SKVU=",
+    "hash": "sha256-J1mZktlPy9WSVllhMz3r+i/K3yZDPq/9qsrqicwEDg0=",
     "fingerprinting": {
+      "Blazored.LocalStorage.rtee5ama0k.wasm": "Blazored.LocalStorage.wasm",
       "Microsoft.AspNetCore.Authorization.50odlujk1g.wasm": "Microsoft.AspNetCore.Authorization.wasm",
       "Microsoft.AspNetCore.Components.nxuc56wpt2.wasm": "Microsoft.AspNetCore.Components.wasm",
       "Microsoft.AspNetCore.Components.Forms.ebm2eah9ku.wasm": "Microsoft.AspNetCore.Components.Forms.wasm",
@@ -201,8 +202,8 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "BlazorContactDirectory.xhsevs3ntr.wasm": "BlazorContactDirectory.wasm",
-      "BlazorContactDirectory.95b4ue1eq6.pdb": "BlazorContactDirectory.pdb"
+      "BlazorContactDirectory.ui6mpx7pko.wasm": "BlazorContactDirectory.wasm",
+      "BlazorContactDirectory.a61jduudg2.pdb": "BlazorContactDirectory.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.l4ptthxatg.js": "sha256-ddUN4+taa/Qv7Mr8mLpunJO+0Xw3ViOqBvedhe57/hA="
@@ -223,6 +224,7 @@
       "System.Private.CoreLib.tn7ijpxcub.wasm": "sha256-Sf4jO0ZWIg9IPLgB2yr+IJinPiaj4VseqLyVCcHvrSE="
     },
     "assembly": {
+      "Blazored.LocalStorage.rtee5ama0k.wasm": "sha256-cVAxLiUb8qzzOCkXKHPqqYyCUTBYWMeHuxWMBiceDLc=",
       "Microsoft.AspNetCore.Authorization.50odlujk1g.wasm": "sha256-O6gwBUzf9DWkYK5DXMp4fTEAstwNFIPsjlViL0BTB+s=",
       "Microsoft.AspNetCore.Components.nxuc56wpt2.wasm": "sha256-ZZvLHwoYG5nqfX54U4Zc/UtP1KLvnqNX8L1CnogLjKw=",
       "Microsoft.AspNetCore.Components.Forms.ebm2eah9ku.wasm": "sha256-hpzAJOwIDLTR1RUMGFHDRpM1n8rgh2jSCKdsLF4LlFQ=",
@@ -412,10 +414,10 @@
       "WindowsBase.ahs9krftg4.wasm": "sha256-bgi2FHdT0ABsUP1yKQQ2AP8qfo1V/bS/4cJFE4OUHX8=",
       "mscorlib.k5iaovx9v7.wasm": "sha256-mEFLDERlY1HMNQHzh68xOPawXvI48O1fHW9PbfXugb4=",
       "netstandard.6sr1qvn64m.wasm": "sha256-Gpf+qEqCYaCB6zqI5sNPIurnfpwRtfcWksgf3CW6mHE=",
-      "BlazorContactDirectory.xhsevs3ntr.wasm": "sha256-Oxnjat2uBDayPsmv0EwLpylDiEnbm4TDzSSb0+Jge4U="
+      "BlazorContactDirectory.ui6mpx7pko.wasm": "sha256-hlfRsyjw69ZFmil/AHamJDZC91ClV9zol9oPgIackAA="
     },
     "pdb": {
-      "BlazorContactDirectory.95b4ue1eq6.pdb": "sha256-k4hOflgajsqRsCO3l5Yyy5d0g4vx96pGjzKS9Rayq3Q="
+      "BlazorContactDirectory.a61jduudg2.pdb": "sha256-Tu5w04danKmkZKiO9+fhfZZTnY8c0BwxyUDP505hYnM="
     }
   },
   "cacheBootResources": true,

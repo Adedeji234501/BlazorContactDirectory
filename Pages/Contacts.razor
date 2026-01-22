@@ -1,62 +1,85 @@
 ﻿@page "/contacts"
-
-<PageTitle>Contacts</PageTitle>
 @using BlazorContactDirectory.Models
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
 
+<!-- Page title -->
 <h3>Student Contact Directory</h3>
 
-<EditForm Model="newContact" OnValidSubmit="AddContact">
-    <input placeholder="Name" @bind="newContact.Name" />
-    <input placeholder="Email" @bind="newContact.Email" />
-    <input placeholder="Phone" @bind="newContact.Phone" />
+<div class="page-container">
+    <!-- Form used to add a new contact -->
+    <EditForm Model="newContact" OnValidSubmit="AddContact">
+        <div class="form-group">
+            <input placeholder="Name" @bind="newContact.Name" />
+            <input placeholder="Email" @bind="newContact.Email" />
+            <input placeholder="Phone" @bind="newContact.Phone" />
     
-    <select @bind="newContact.Role">
-        <option value="">Select Role</option>
-        <option>Student</option>
-        <option>Instructor</option>
-        <option>Advisor</option>
-    </select>
+            <!-- Role selection -->
+            <select @bind="newContact.Role">
+                <option value="">Select Role</option>
+                <option>Student</option>
+                <option>Instructor</option>
+                <option>Advisor</option>
+            </select>
+        </div>
 
-    <button type="submit">Add Contact</button>
-</EditForm>
-@if (contacts.Count > 0)
-{
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Role</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var contact in contacts)
-            {
+        <!-- Submit button -->
+        <button type="submit">Add Contact</button>
+    </EditForm>
+    <!-- Search input for filtering contacts -->
+    <div class="search-box">
+        <input placeholder="Search by name..." 
+            @bind="searchTerm"
+            @bind:event="oninput" />
+    </div>
+    <!-- Contact list table -->
+   @if (contacts.Count > 0)
+    {
+        <table>
+            <thead>
                 <tr>
-                    <td>@contact.Name</td>
-                    <td>@contact.Email</td>
-                    <td>@contact.Phone</td>
-                    <td>@contact.Role</td>
-                    <td>
-                        <button @onclick="() => DeleteContact(contact)">Delete</button>
-                    </td>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
                 </tr>
-            }
-        </tbody>
-        
-    </table>
-
-
-
-}
+            </thead>
+            <tbody>
+                @foreach (var contact in FilteredContacts)
+                {
+                    <tr>
+                        <td>@contact.Name</td>
+                        <td>@contact.Email</td>
+                        <td>@contact.Phone</td>
+                        <td>@contact.Role</td>
+                        <td>
+                            <!-- Delete contact button -->
+                            <button class="danger" @onclick="() => DeleteContact(contact)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>      
+        </table>
+    }
+</div>
 
 
 @code {
+    // Holds the list of contacts currently in memory
     private Contact newContact = new();
+    // Model bound to the form inputs
     private List<Contact> contacts = new();
+        // Stores the search input text
+    private string searchTerm = string.Empty;
 
-    private void AddContact()
+    // Returns filtered contacts based on the search term
+    private IEnumerable<Contact> FilteredContacts =>
+        string.IsNullOrWhiteSpace(searchTerm)
+            ? contacts
+            : contacts.Where(c =>
+                c.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase));
+
+    // Adds a new contact to the list
+    private async Task AddContact()
     {
         contacts.Add(new Contact
         {
@@ -66,12 +89,36 @@
             Role = newContact.Role
         });
 
+        // Reset form fields
         newContact = new Contact();
+        // Persist changes
+        await SaveContacts();
     }
-    private void DeleteContact(Contact contact)
+
+    // Removes a contact from the list
+    private async Task DeleteContact(Contact contact)
     {
         contacts.Remove(contact);
-        
+        await SaveContacts();
+
     }
+
+    // Loads saved contacts from browser local storage
+        protected override async Task OnInitializedAsync()
+    {
+        var storedContacts = await localStorage.GetItemAsync<List<Contact>>("contacts");
+        if (storedContacts != null)
+        {
+            contacts = storedContacts;
+        }
+    }
+
+    // Saves current contact list to local storage
+    private async Task SaveContacts()
+    {
+        await localStorage.SetItemAsync("contacts", contacts);
+    }
+
+
 }
 
